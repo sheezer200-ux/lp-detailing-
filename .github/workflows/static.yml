@@ -1,2 +1,409 @@
 
-        uses: actions/deploy-pages@v4
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Purrfect Cats — All About Cats</title>
+  <meta name="description" content="Purrfect Cats — cute cat photos, care tips, behavior guides, and fun cat facts." />
+
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff7a59;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --maxw:1100px;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#071021 0%, #0b1220 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.45;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      background:linear-gradient(135deg,var(--accent),#ffb780);
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#08111a;
+      box-shadow:0 6px 18px rgba(0,0,0,0.5), inset 0 -6px 10px rgba(255,255,255,0.06);
+      transform:rotate(-8deg);
+    }
+    h1{font-size:18px;margin:0}
+    .tag{font-size:12px;color:var(--muted);margin-top:2px}
+
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      padding:8px 12px;border-radius:10px;font-size:14px;
+      cursor:pointer;
+      transition:all .18s ease;
+    }
+    .btn:hover{transform:translateY(-3px); color: white; border-color: rgba(255,255,255,0.12)}
+
+    main{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+    }
+
+    /* Hero */
+    .hero{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .hero-left{
+      flex:1;
+    }
+    .headline{
+      font-size:26px;
+      margin:0 0 8px 0;
+      letter-spacing:-0.02em;
+    }
+    .lead{color:var(--muted);margin:0 0 14px 0}
+    .cta{
+      display:flex;gap:10px;align-items:center;
+    }
+    .primary{
+      background:linear-gradient(90deg,var(--accent), #ffb780);
+      color:#08111a;border:none;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;
+      box-shadow: 0 6px 18px rgba(255,122,89,0.12);
+    }
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 14px;border-radius:12px;cursor:pointer;}
+
+    .hero-right{
+      width:220px;
+      min-width:180px;
+      border-radius:12px;
+      overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px;
+    }
+    .hero-right img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* cards row */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .card{
+      background:var(--card);
+      padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+      min-height:88px;
+    }
+    .card h3{margin:0 0 8px 0;font-size:15px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+
+    /* gallery + content */
+    .content{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:18px;
+      align-items:start;
+    }
+
+    .article{
+      background:var(--glass);
+      padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:8px;
+    }
+    .gallery img{
+      width:100%;height:100px;object-fit:cover;border-radius:10px;cursor:pointer;display:block;
+      transition:transform .18s ease;
+    }
+    .gallery img:hover{transform:scale(1.04)}
+
+    .fact{
+      display:flex;gap:12px;align-items:center;margin-top:12px;
+    }
+    .fact .dot{
+      width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);
+    }
+
+    footer{
+      margin-top:16px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.03);
+      display:flex;justify-content:space-between;align-items:center;color:var(--muted);
+      font-size:13px;
+    }
+
+    /* modal */
+    .modal{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.65);z-index:60;
+    }
+    .modal.open{display:flex}
+    .modal .box{
+      max-width:900px;width:92%;border-radius:12px;overflow:hidden;background:#06111a;padding:12px;border:1px solid rgba(255,255,255,0.04);
+    }
+    .modal img{width:100%;height:auto;display:block;border-radius:8px}
+    .modal .close{
+      position:absolute;right:20px;top:18px;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .content{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+      .hero{flex-direction:column;align-items:stretch}
+      .hero-right{width:100%;min-width:unset;height:220px}
+    }
+    @media (max-width:480px){
+      .cards{grid-template-columns:1fr}
+      .gallery img{height:84px}
+      header{gap:10px}
+      .logo{width:46px;height:46px}
+      .headline{font-size:20px}
+    }
+
+    /* subtle animated paw-print background */
+    body::after{
+      content:"";
+      position:fixed;right:-10%;bottom:-10%;width:420px;height:420px;background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.02), transparent 20%),
+      radial-gradient(circle at 70% 70%, rgba(255,255,255,0.02), transparent 12%);
+      transform:rotate(-15deg);
+      filter: blur(20px);
+      pointer-events:none;opacity:0.6;
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🐾</div>
+        <div>
+          <h1>Purrfect Cats</h1>
+          <div class="tag">Tips • Photos • Care • Fun facts</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <button class="btn" onclick="scrollToSection('gallery')">Gallery</button>
+        <button class="btn" onclick="scrollToSection('care')">Care</button>
+        <button class="btn" onclick="scrollToSection('contact')">Contact</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="grid">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-left">
+            <h2 id="hero-title" class="headline">All about cats — cozy, curious, and charming.</h2>
+            <p class="lead">Explore a curated collection of cat photos, practical care tips, quick behavior guides, and delightful cat facts. Perfect for cat lovers and new paw-rents.</p>
+            <div class="cta">
+              <button class="primary" onclick="scrollToSection('gallery')">See the gallery</button>
+              <button class="secondary" onclick="scrollToSection('care')">Learn cat care</button>
+            </div>
+          </div>
+          <div class="hero-right" aria-hidden="true">
+            <!-- placeholder image; replace with your own -->
+            <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=800&auto=format&fit=crop&crop=faces" alt="Cute cat portrait">
+          </div>
+        </section>
+
+        <section class="cards" aria-label="Highlights">
+          <div class="card">
+            <h3>Cat care basics</h3>
+            <p>Feeding schedules, litter tips, and essential wellness checks to keep your cat happy and healthy.</p>
+          </div>
+          <div class="card">
+            <h3>Behavior & training</h3>
+            <p>Understand meows, body language, and how to reduce scratching or stress-related behaviors.</p>
+          </div>
+          <div class="card">
+            <h3>Photo gallery</h3>
+            <p>Browse adorable photos — click any to enlarge. Replace these with your own images easily.</p>
+          </div>
+        </section>
+
+        <section class="content">
+          <article class="article" id="gallery" tabindex="-1" aria-labelledby="gallery-title">
+            <h3 id="gallery-title">Gallery — click images to enlarge</h3>
+            <div class="gallery" role="list">
+              <!-- example images; replace src with your own pet photos -->
+              <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=800&auto=format&fit=crop&crop=faces" alt="Cat sleeping in a sunbeam" role="listitem" onclick="openModal(this)">
+              <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?q=80&w=800&auto=format&fit=crop&crop=faces" alt="Curious cat looking" role="listitem" onclick="openModal(this)">
+              <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=800&auto=format&fit=crop&crop=faces" alt="Cat portrait" role="listitem" onclick="openModal(this)">
+              <img src="https://images.unsplash.com/photo-1513451713350-dee890297c4a?q=80&w=800&auto=format&fit=crop&crop=faces" alt="Playful kitten" onclick="openModal(this)">
+              <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=800&auto=format&fit=crop&crop=faces" alt="Cat in a basket" onclick="openModal(this)">
+              <img src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?q=80&w=800&auto=format&fit=crop&crop=faces" alt="Sleepy cat" onclick="openModal(this)">
+            </div>
+
+            <div class="fact" aria-hidden="false">
+              <div class="dot">1</div>
+              <div>
+                <strong>Quick fact</strong>
+                <div class="muted small">Cats spend ~12–16 hours a day sleeping — it helps them stay alert and conserve energy.</div>
+              </div>
+            </div>
+
+            <h4 style="margin-top:14px">Fun corner</h4>
+            <p class="muted small">Tip: If your cat naps by the fire (or a heater), make sure there's a shaded cooler spot available so they can move if they get too warm.</p>
+          </article>
+
+          <aside class="article" id="care" aria-labelledby="care-title">
+            <h3 id="care-title">Care quick-guide</h3>
+            <ul style="padding-left:18px;color:var(--muted);margin-top:8px;">
+              <li><strong>Food:</strong> High-quality cat food. Kittens vs adult formulas matter.</li>
+              <li><strong>Litter:</strong> Scoop daily; full change weekly (depending on type).</li>
+              <li><strong>Play:</strong> 10–20 minutes interactive play daily to reduce boredom.</li>
+              <li><strong>Health:</strong> Annual vet checks, vaccinations, and parasite prevention.</li>
+              <li><strong>Grooming:</strong> Regular brushing reduces hairballs and strengthens bonding.</li>
+            </ul>
+
+            <div style="margin-top:12px">
+              <h4 class="small">Behavior hints</h4>
+              <p class="muted small">If your cat starts hiding more than usual or changes appetite, consult a vet — behavior often signals health changes.</p>
+            </div>
+
+            <div style="margin-top:12px">
+              <h4 class="small">Want to add your cat?</h4>
+              <p class="muted small">Use the Contact form below to send a photo and short story. (Form is non-functional in this static demo.)</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="article" id="contact" aria-labelledby="contact-title">
+          <h3 id="contact-title">Contact</h3>
+          <p class="muted small">Have a cute cat photo or a story? Fill this form.</p>
+
+          <form onsubmit="event.preventDefault(); alert('Thanks! This demo form doesn\\'t send data — replace with your backend or email link.')" style="margin-top:12px;display:grid;gap:8px;max-width:640px">
+            <label class="small">Your name
+              <input type="text" name="name" placeholder="Your name" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit" required>
+            </label>
+            <label class="small">Your email
+              <input type="email" name="email" placeholder="you@example.com" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit" required>
+            </label>
+            <label class="small">Message
+              <textarea name="message" rows="4" placeholder="Tell us about your cat..." style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit"></textarea>
+            </label>
+            <div style="display:flex;gap:8px">
+              <button class="primary" type="submit">Send</button>
+              <button class="btn" type="button" onclick="document.querySelector('form').reset()">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <footer>
+          <div>Made with ❤️ for cat lovers</div>
+          <div class="muted small">Tip: Replace images with your own by changing the <code>src</code> attributes.</div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal for image zoom -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true" aria-label="Image preview">
+    <button class="close" aria-label="Close image" onclick="closeModal()">✕</button>
+    <div class="box">
+      <img id="modalImg" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    // Smooth scrolling helper
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      el.focus({preventScroll:true});
+    }
+
+    // Gallery modal
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+
+    function openModal(imgEl){
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      modalImg.src = imgEl.src;
+      modalImg.alt = imgEl.alt || 'Cat image';
+      // Trap focus (simple)
+      document.activeElement.blur();
+      document.addEventListener('keydown', escHandler);
+    }
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      modalImg.src = '';
+      document.removeEventListener('keydown', escHandler);
+    }
+    function escHandler(e){
+      if(e.key === 'Escape') closeModal();
+    }
+
+    // Close modal when clicking outside box
+    modal.addEventListener('click', (e)=>{
+      if(e.target === modal) closeModal();
+    });
+
+    // Accessibility: ensure focusable content for skip-like behavior
+    document.querySelectorAll('button, [role="listitem"]').forEach(el=>{
+      el.tabIndex = 0;
+    });
+  </script>
+</body>
+</html>
